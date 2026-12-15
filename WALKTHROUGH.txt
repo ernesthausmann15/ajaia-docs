@@ -1,6 +1,6 @@
 Ajaia Docs: walkthrough video (under 5 minutes)
 
-Loom (unlisted): TODO: paste the link here after recording
+Loom: https://www.loom.com/share/bb2ebefdd5d84913b72c40c6efad6662
 
 Live app shown in the video: https://ajaia-docs-xd7c.onrender.com
 Script: docs/vault/06 Deliverables/Walkthrough Video Script.md

@@ -2,7 +2,7 @@
 
 A lightweight collaborative document editor: rich text editing, file import and attachments, and simple owner-based sharing.
 
-**Live:** https://ajaia-docs-xd7c.onrender.com · **Walkthrough:** see [`WALKTHROUGH.txt`](WALKTHROUGH.txt)
+**Live:** https://ajaia-docs-xd7c.onrender.com · **Walkthrough:** https://www.loom.com/share/bb2ebefdd5d84913b72c40c6efad6662
 
 > On Render's free tier the server sleeps when idle, so the first load can take up to a minute.
 

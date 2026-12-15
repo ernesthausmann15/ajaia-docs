@@ -6,7 +6,7 @@
 
 Everything is in one Google Drive folder: this file, the README, the architecture and AI workflow notes, screenshots, a zip of the source, and the walkthrough link. The same files are in the GitHub repo: https://github.com/ernesthausmann15/ajaia-docs
 
-Walkthrough video (Loom, unlisted, under 5 minutes): see `WALKTHROUGH.txt`
+Walkthrough video (Loom, under 5 minutes): https://www.loom.com/share/bb2ebefdd5d84913b72c40c6efad6662
 
 ## 2. Live deployment
 
