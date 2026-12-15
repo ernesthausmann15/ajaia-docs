@@ -8,6 +8,8 @@ import { DocList } from "@/components/docs/DocList";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { useToast } from "@/components/ui/Toast";
 import { btn } from "@/components/ui/styles";
+import { FileButton } from "@/components/ui/FileButton";
+import { IMPORT_ACCEPT, uploadFile } from "@/lib/upload-client";
 
 type Lists = { owned: DocSummary[]; shared: DocSummary[] };
 
@@ -17,6 +19,7 @@ export default function Dashboard() {
   const [lists, setLists] = useState<Lists | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [creating, setCreating] = useState(false);
+  const [uploading, setUploading] = useState(false);
   const [toDelete, setToDelete] = useState<DocSummary | null>(null);
 
   const load = useCallback(async () => {
@@ -44,6 +47,18 @@ export default function Dashboard() {
     }
   }
 
+  async function uploadAsNew(file: File) {
+    setUploading(true);
+    try {
+      const { document } = await uploadFile<{ document: DocumentDetail }>("/api/documents/import", file, IMPORT_ACCEPT);
+      toast.success(`Created "${document.title}" from ${file.name}`);
+      router.push(`/docs/${document.id}`);
+    } catch (e) {
+      toast.error(e instanceof ApiError ? e.message : "Couldn't upload the file");
+      setUploading(false);
+    }
+  }
+
   async function deleteDoc() {
     if (!toDelete) return;
     try {
@@ -61,6 +76,18 @@ export default function Dashboard() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-semibold text-gray-900">Documents</h1>
         <div className="flex flex-wrap gap-2">
+          <FileButton
+            accept={IMPORT_ACCEPT}
+            onFile={uploadAsNew}
+            disabled={uploading}
+            className={btn.secondary}
+            title="Create a new document from a .txt, .md or .docx file (max 5 MB)"
+          >
+            <svg viewBox="0 0 20 20" className="h-4 w-4" aria-hidden="true">
+              <path fill="currentColor" d="M9 13V5.8L6.4 8.4 5 7l5-5 5 5-1.4 1.4L11 5.8V13zm-5 2h12v2H4z" />
+            </svg>
+            {uploading ? "Uploading…" : "Upload file → new document"}
+          </FileButton>
           <button type="button" className={btn.primary} onClick={createDoc} disabled={creating}>
             <svg viewBox="0 0 20 20" className="h-4 w-4" aria-hidden="true">
               <path fill="currentColor" d="M9 4h2v5h5v2h-5v5H9v-5H4V9h5z" />

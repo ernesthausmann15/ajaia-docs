@@ -9,11 +9,15 @@ import type { Access, DocumentDetail } from "@/lib/types";
 import { useToast } from "@/components/ui/Toast";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { ShareDialog } from "@/components/share/ShareDialog";
+import { AttachmentsPanel } from "@/components/docs/AttachmentsPanel";
+import { useCurrentUser } from "@/components/CurrentUser";
+import type { AttachmentMeta } from "@/lib/types";
 import { btn } from "@/components/ui/styles";
 import { EditorPage, useDocEditor } from "./Editor";
 import { Toolbar } from "./Toolbar";
 import { SaveStatus } from "./SaveStatus";
 import { TitleInput } from "./TitleInput";
+import { ImportButton } from "./ImportButton";
 import { useDocumentSaver } from "./useDocumentSaver";
 
 type Loaded = { document: DocumentDetail; access: Access };
@@ -77,6 +81,15 @@ function LoadedEditor({ initial, access }: { initial: DocumentDetail; access: Ac
   const [title, setTitle] = useState(initial.title);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
+  const [attachmentsOpen, setAttachmentsOpen] = useState(false);
+  const [attachmentCount, setAttachmentCount] = useState<number | null>(null);
+  const me = useCurrentUser();
+
+  useEffect(() => {
+    api<{ attachments: AttachmentMeta[] }>(`/api/documents/${initial.id}/attachments`)
+      .then((r) => setAttachmentCount(r.attachments.length))
+      .catch(() => undefined);
+  }, [initial.id]);
 
   // The saver needs the editor's content and the editor needs the saver's
   // onChange, so the saver reads the editor through a ref.
@@ -118,6 +131,15 @@ function LoadedEditor({ initial, access }: { initial: DocumentDetail; access: Ac
           <TitleInput value={title} editable={isOwner} onRename={rename} />
           <SaveStatus state={saver.state} onRetry={saver.retry} />
           <div className="ml-auto flex items-center gap-2">
+            <button
+              type="button"
+              className={btn.ghost}
+              aria-expanded={attachmentsOpen}
+              onClick={() => setAttachmentsOpen((o) => !o)}
+            >
+              <svg viewBox="0 0 20 20" className="h-4 w-4" aria-hidden="true"><path fill="currentColor" d="M13.5 5.5v8a3.5 3.5 0 0 1-7 0V5a2.5 2.5 0 0 1 5 0v8a1 1 0 0 1-2 0V6H8v7a2.5 2.5 0 0 0 5 0V5a4 4 0 0 0-8 0v8.5a5 5 0 0 0 10 0v-8z" /></svg>
+              Attachments{attachmentCount ? ` (${attachmentCount})` : ""}
+            </button>
             {isOwner && (
               <>
                 <button type="button" className={btn.ghost} onClick={() => setConfirmDelete(true)}>
@@ -131,7 +153,14 @@ function LoadedEditor({ initial, access }: { initial: DocumentDetail; access: Ac
             )}
           </div>
         </div>
-        <div className="px-3 py-1.5 sm:px-4">{editor && <Toolbar editor={editor} />}</div>
+        <div className="px-3 py-1.5 sm:px-4">
+          {editor && (
+            <Toolbar editor={editor}>
+              <span className="mx-1 h-5 w-px bg-gray-200" aria-hidden="true" />
+              <ImportButton editor={editor} docId={initial.id} />
+            </Toolbar>
+          )}
+        </div>
       </div>
 
       {!isOwner && (
@@ -156,8 +185,19 @@ function LoadedEditor({ initial, access }: { initial: DocumentDetail; access: Ac
         </div>
       )}
 
-      <div className="px-2 py-6 sm:px-4">
-        <EditorPage editor={editor} />
+      <div className="flex flex-col-reverse lg:flex-row">
+        <div className="min-w-0 flex-1 px-2 py-6 sm:px-4">
+          <EditorPage editor={editor} />
+        </div>
+        {attachmentsOpen && (
+          <AttachmentsPanel
+            docId={initial.id}
+            access={access}
+            currentUserId={me.id}
+            onClose={() => setAttachmentsOpen(false)}
+            onCount={setAttachmentCount}
+          />
+        )}
       </div>
 
       {isOwner && (
