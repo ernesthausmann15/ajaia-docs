@@ -15,7 +15,7 @@ Back to [[00 Home]] · Update this as you build. It goes into [[SUBMISSION Templ
 - [x] 55 Pytest API tests, lint and typecheck clean, CI workflow
 
 ## ⚠️ Partial
-- [ ] **Live Render deployment**: `render.yaml` is ready and the build/start commands were run locally exactly as Render will run them, but the deploy itself needs the human's GitHub + Render accounts. Then run the live sharing smoke test.
+- [x] **Live Render deployment**: https://ajaia-docs-xd7c.onrender.com; full API suite green against production
 
 ## ❌ Not built (on purpose) → [[Scope and Non-Goals]]
 - Real-time co-editing

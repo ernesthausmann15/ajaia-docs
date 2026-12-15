@@ -4,8 +4,8 @@
 
 ## Links
 
-- Live app: `https://<your-service>.onrender.com` *(TODO: fill in after deploying; the first load may be slow after idle time)*
-- Source: `https://github.com/<you>/ajaia-docs` *(TODO)*
+- Live app: https://ajaia-docs-xd7c.onrender.com (the first load may be slow after idle time)
+- Source: https://github.com/ernesthausmann15/ajaia-docs
 - Walkthrough (Loom, unlisted): see `WALKTHROUGH.txt` *(TODO)*
 
 ## Test accounts (password `demo1234`)
@@ -43,9 +43,11 @@
 - Conflict detection: two people saving from stale copies → `409` and a banner with *Reload* / *Keep my version*
 - Empty, loading (skeletons) and error states; mobile layout; 56/56 API tests; lint and typecheck clean
 
-### ⚠️ Not yet verified
+### ✅ Live deployment verified
 
-- **The live Render deployment**: needs the repo pushed and the Blueprint applied (steps in the README). After that, run `BASE_URL=<url> pytest -v -k sharing` and the quick sharing check.
+- Deployed on Render from `render.yaml`; `/api/health` → `{"ok":true,"db":"up"}`; logged in with the demo accounts.
+- The full API suite passes against production: `BASE_URL=https://ajaia-docs-xd7c.onrender.com pytest` → 56 passed. The session cookie is `Secure; HttpOnly; SameSite=lax` over HTTPS.
+- Render's edge firewall (Cloudflare) also blocks path-traversal file names like `../../etc/notes.txt` before they reach the app; the app cleans them itself too (tested locally).
 
 ### ❌ Not built (on purpose)
 

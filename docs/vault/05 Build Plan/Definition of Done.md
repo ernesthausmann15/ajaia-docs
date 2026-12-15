@@ -8,7 +8,7 @@ Back to [[00 Home]] · Plan: [[Build Phases]] · Criteria: [[Evaluation Criteria
 The required slice is **done** when every box is ticked **on the live Render URL**, not just locally.
 
 > [!info] Status 2026-12-15
-> Every product and engineering item is verified on a local production build and from a fresh clone. The unticked items need the live deployment.
+> Every product and engineering item is verified locally, from a fresh clone, and on the live URL (https://ajaia-docs-xd7c.onrender.com). Remaining: the Loom video and the Drive folder (human).
 
 ## Product
 - [x] Log in and out as any of the [[Seed Users]]
@@ -21,7 +21,7 @@ The required slice is **done** when every box is ticked **on the live Render URL
 - [x] Every route: zod + `withErrors` + access helper → [[Validation and Error Handling]]
 - [x] `npm run lint`, `npm run typecheck` pass with no errors
 - [x] `pytest -v` passes locally (56/56) → [[Testing Strategy]]
-- [ ] the sharing test passes against the live URL (after deploy)
+- [x] the sharing test passes against the live URL (full suite: 56 passed)
 - [x] Fresh clone + README steps work on a clean machine → [[Local Setup and Run]]
 - [x] No secrets in the repo
 

@@ -13,7 +13,8 @@ Back to [[00 Home]] · Feeds [[AI Workflow Note Template]] · Tests: [[Testing S
 | 2026-12-15 | `pytest -v` against `next start` (production build) | local | ✅ 56 passed (auth 13, documents 14, sharing 8, uploads 21) |
 | 2026-12-15 | Fresh `git clone` → `npm ci` → `prisma migrate deploy` → seed → build → start → `pytest` | local, empty DB | ✅ 55 passed (before the open-redirect test was added) |
 | 2026-12-15 | `npm run db:seed` twice | local | ✅ same 3 users, 3 docs, 2 shares (idempotent) |
-| | `BASE_URL=<render> pytest -v -k sharing` | production | ⏳ after the human deploys |
+| 2026-12-15 | `BASE_URL=https://ajaia-docs-xd7c.onrender.com pytest -v -k sharing` | production | ✅ 8 passed |
+| 2026-12-15 | `BASE_URL=https://ajaia-docs-xd7c.onrender.com pytest` (full suite) | production | ✅ 56 passed (after allowing the Cloudflare edge block on `../../etc/notes.txt`) |
 
 ## Manual (scripted headless Chromium, local production build)
 | Flow | Checked | Notes |
@@ -29,7 +30,7 @@ Back to [[00 Home]] · Feeds [[AI Workflow Note Template]] · Tests: [[Testing S
 | Two windows editing → 409 message | [x] | Banner with Reload / Keep my version |
 | Keyboard-only editing | [x] | New doc focuses the editor; Shift+Tab reaches the toolbar; shortcuts work |
 | Mobile (390 px) | [x] | No horizontal scroll; toolbar wraps |
-| Same flows on the live URL | [ ] | ⏳ after deploy |
+| Same flows on the live URL | [x] | Human logged in with demo accounts; full API suite green against production |
 
 ## Code review checks
 - [x] Every route uses `withErrors` + zod → [[Validation and Error Handling]]

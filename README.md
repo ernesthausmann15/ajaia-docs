@@ -2,7 +2,7 @@
 
 A lightweight collaborative document editor: rich text editing, file import and attachments, and simple owner-based sharing.
 
-**Live:** `https://<your-service>.onrender.com` *(fill in after deploying, see [Deploy to Render](#deploy-to-render))* · **Walkthrough:** see [`WALKTHROUGH.txt`](WALKTHROUGH.txt)
+**Live:** https://ajaia-docs-xd7c.onrender.com · **Walkthrough:** see [`WALKTHROUGH.txt`](WALKTHROUGH.txt)
 
 > On Render's free tier the server sleeps when idle, so the first load can take up to a minute.
 
@@ -37,7 +37,7 @@ Next.js 16 (App Router) + TypeScript · PostgreSQL + Prisma · TipTap 3 · zod �
 Prerequisites: Node.js 22 (see `.nvmrc`), Docker (or any PostgreSQL 14+), Python 3.10+.
 
 ```bash
-git clone https://github.com/<you>/ajaia-docs.git
+git clone https://github.com/ernesthausmann15/ajaia-docs.git
 cd ajaia-docs
 cp .env.example .env
 
@@ -66,7 +66,7 @@ python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 pytest -v                                                    # 56 tests
 
-BASE_URL=https://<your-service>.onrender.com pytest -v -k sharing   # smoke test the live app
+BASE_URL=https://ajaia-docs-xd7c.onrender.com pytest -v -k sharing   # smoke test the live app
 ```
 
 | File | Covers |
