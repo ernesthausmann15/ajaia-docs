@@ -10,8 +10,8 @@ Back to [[00 Home]] · Feeds [[AI Workflow Note Template]] · Tests: [[Testing S
 |---|---|---|---|
 | 2026-12-15 | `npm run lint && npm run typecheck` | local | ✅ 0 errors, 0 warnings |
 | 2026-12-15 | `npm run build` | local | ✅ compiled, all routes dynamic as expected |
-| 2026-12-15 | `pytest -v` against `next start` (production build) | local | ✅ 55 passed (auth 12, documents 14, sharing 8, uploads 21) |
-| 2026-12-15 | Fresh `git clone` → `npm ci` → `prisma migrate deploy` → seed → build → start → `pytest` | local, empty DB | ✅ 55 passed |
+| 2026-12-15 | `pytest -v` against `next start` (production build) | local | ✅ 56 passed (auth 13, documents 14, sharing 8, uploads 21) |
+| 2026-12-15 | Fresh `git clone` → `npm ci` → `prisma migrate deploy` → seed → build → start → `pytest` | local, empty DB | ✅ 55 passed (before the open-redirect test was added) |
 | 2026-12-15 | `npm run db:seed` twice | local | ✅ same 3 users, 3 docs, 2 shares (idempotent) |
 | | `BASE_URL=<render> pytest -v -k sharing` | production | ⏳ after the human deploys |
 

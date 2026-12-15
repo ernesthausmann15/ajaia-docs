@@ -24,6 +24,7 @@ Reviewers care most about this note: it shows judgment. Write down every time yo
 | 2026-12-15 | `prisma migrate reset` refused by Prisma's AI-agent guard | Not bypassed → recreated the agent's own empty DB container | Respect the guard; nothing of the user's touched | — |
 | 2026-12-15 | Dashboard delete showed a toast before the list refreshed | Changed → remove the card immediately | Found by a browser test; snappier UI | [[User Flows]] |
 | 2026-12-15 | Building the stretch on `main` right after local checks | Rejected → kept on branch `stretch/export-markdown` | DoD requires the live URL first | [[Definition of Done]] |
+| 2026-12-15 | First `?next=` check on `/login` (`startsWith("/") && !startsWith("//")`) | Changed → resolve against a dummy origin, require same origin | `/\evil.com` passed the check and browsers treat it as `//evil.com` (open redirect). Regression test added | [[Feature - Mock Auth]] |
 | 2026-12-15 | Spec error codes | Added `PAYLOAD_TOO_LARGE` (413) for JSON bodies over ~1.1 MB | A huge JSON body shouldn't be parsed at all; `FILE_TOO_LARGE` is for files | [[Validation and Error Handling]] |
 
 The planning-time *Example* rows were removed: those mistakes didn't happen during the build. Only real events are logged above.

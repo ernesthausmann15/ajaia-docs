@@ -85,3 +85,15 @@ def test_health_needs_no_auth(anon):
 def test_login_email_is_case_insensitive(anon):
     r = anon.post(f"{BASE_URL}/api/auth/login", json={"email": " Alice@AJAIA.test ", "password": PASSWORD})
     assert r.status_code == 200
+
+
+def test_login_page_next_param_cannot_redirect_off_site():
+    """An already logged-in user visiting /login?next=... is redirected, but only within the app."""
+    s = login(ALICE)
+    for evil in ("//evil.example", "/\\evil.example", "https://evil.example"):
+        r = s.get(f"{BASE_URL}/login", params={"next": evil}, allow_redirects=False)
+        assert r.status_code in (303, 307, 308), r.status_code
+        location = r.headers["location"]
+        assert "evil.example" not in location, location
+    r = s.get(f"{BASE_URL}/login", params={"next": "/docs/abc?x=1"}, allow_redirects=False)
+    assert r.headers["location"].endswith("/docs/abc?x=1")

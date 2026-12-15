@@ -64,14 +64,14 @@ The tests are black-box API tests: they call the running app over HTTP, with rea
 # with the app running (npm run dev, or npm run build && npm start) and the DB seeded:
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-pytest -v                                                    # 55 tests
+pytest -v                                                    # 56 tests
 
 BASE_URL=https://<your-service>.onrender.com pytest -v -k sharing   # smoke test the live app
 ```
 
 | File | Covers |
 |---|---|
-| `tests/test_auth.py` | login, generic error message, httpOnly cookie, forged cookie → 401, logout |
+| `tests/test_auth.py` | login, generic error message, httpOnly cookie, forged cookie → 401, logout, no open redirect via `?next=` |
 | `tests/test_documents.py` | create, get, rename, rich content round trip, validation, stale save → 409, delete |
 | `tests/test_sharing.py` | **the key test**: share → Bob can edit but not rename/delete/share → Carol 404 → revoke → Bob 404; self/duplicate/unknown-email errors |
 | `tests/test_uploads.py` | `.md`/`.docx`/`.txt` import keep formatting; HTML sanitized; `.exe`, renamed binaries, >5 MB, empty and broken files rejected; attachments round-trip byte for byte and follow document access |

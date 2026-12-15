@@ -20,7 +20,7 @@ The required slice is **done** when every box is ticked **on the live Render URL
 ## Engineering
 - [x] Every route: zod + `withErrors` + access helper → [[Validation and Error Handling]]
 - [x] `npm run lint`, `npm run typecheck` pass with no errors
-- [x] `pytest -v` passes locally (55/55) → [[Testing Strategy]]
+- [x] `pytest -v` passes locally (56/56) → [[Testing Strategy]]
 - [ ] the sharing test passes against the live URL (after deploy)
 - [x] Fresh clone + README steps work on a clean machine → [[Local Setup and Run]]
 - [x] No secrets in the repo

@@ -25,7 +25,7 @@
 | `docs/AI_WORKFLOW.md` | AI tools, where they helped, what was changed or rejected, how it was verified |
 | `SUBMISSION.md` | This file |
 | `WALKTHROUGH.txt` | Video link |
-| `tests/` | Pytest API suite (55 tests) + fixtures (`sample.md`, `sample.docx`, `sample.txt`, `sample.pdf`, `bad.exe`, `broken.docx`) |
+| `tests/` | Pytest API suite (56 tests) + fixtures (`sample.md`, `sample.docx`, `sample.txt`, `sample.pdf`, `bad.exe`, `broken.docx`) |
 | `screenshots/` | Login, dashboards (Alice and Bob), editor, share dialog, attachments, the 404 a stranger sees |
 | `docs/vault/` | The Obsidian spec the app was built from (scope, ADRs, API contract, build log) |
 | `.github/workflows/ci.yml` | Lint, typecheck, build and the Pytest suite against Postgres on every push |
@@ -41,7 +41,7 @@
 - Upload `.txt` / `.md` / `.docx` → new document; import into an open document at the cursor (undoable); attach and download files; clear errors for wrong type (by extension and content), over 5 MB, empty and broken files
 - Share by email, remove access; **My documents** vs **Shared with me** with badges; "Shared with you by …" banner; strangers get 404; shared users get 403 on owner-only actions
 - Conflict detection: two people saving from stale copies → `409` and a banner with *Reload* / *Keep my version*
-- Empty, loading (skeletons) and error states; mobile layout; 55/55 API tests; lint and typecheck clean
+- Empty, loading (skeletons) and error states; mobile layout; 56/56 API tests; lint and typecheck clean
 
 ### ⚠️ Not yet verified
 
