@@ -35,14 +35,15 @@ ajaia-docs/
 │   ├── access.ts          # getDocumentForUser()  ← see Access Control Logic
 │   ├── errors.ts          # AppError + toResponse()
 │   ├── validation.ts      # zod schemas
+│   ├── uploads.ts         # read multipart file, check size + extension + content
 │   ├── import.ts          # txt/md/docx → sanitized HTML
 │   ├── editor-schema.ts   # shared TipTap extensions (client + server)
 │   └── services/{documents,shares,attachments}.ts
-├── middleware.ts          # redirect logged-out users to /login
+├── proxy.ts               # redirect logged-out users to /login (Next.js 16 name for middleware.ts)
 ├── prisma/{schema.prisma,migrations/,seed.ts}
 ├── tests/                 # Pytest
 │   ├── conftest.py
-│   ├── fixtures/{sample.txt,sample.md,sample.docx,bad.exe}
+│   ├── fixtures/{sample.txt,sample.md,sample.docx,sample.pdf,bad.exe,broken.docx}
 │   ├── test_auth.py
 │   ├── test_documents.py
 │   ├── test_sharing.py

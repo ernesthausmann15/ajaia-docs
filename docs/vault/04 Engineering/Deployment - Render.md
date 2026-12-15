@@ -19,7 +19,7 @@ services:
   - type: web
     name: ajaia-docs
     runtime: node
-    buildCommand: npm ci && npm run build
+    buildCommand: npm ci --include=dev && npm run build   # NODE_ENV=production would skip devDependencies
     startCommand: npx prisma migrate deploy && npm run db:seed && npm start
     healthCheckPath: /api/health
     envVars:
@@ -46,4 +46,4 @@ Check the current Render docs for the exact `plan` field names and free-tier lim
 - `tsx` and `prisma` must be in `dependencies` (not `devDependencies`) if the seed and migrations run at start time.
 - The seed must use `upsert` so redeploys don't fail or duplicate data.
 - If the instance sleeps when idle, the first load can be slow. Say so in `SUBMISSION.md`.
-- Set `Secure` on the cookie only when `NODE_ENV=production`.
+- Set `Secure` on the cookie only in production **and** over HTTPS (`x-forwarded-proto`), so a production build over plain http (CI, local `npm start`) still works.

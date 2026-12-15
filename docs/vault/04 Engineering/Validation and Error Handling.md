@@ -52,6 +52,7 @@ export const shareSchema    = z.object({ email: z.string().email() });
 | 404 | `NOT_FOUND`, `USER_NOT_FOUND` | no access, or no such doc or user |
 | 409 | `CONFLICT`, `ALREADY_SHARED` | stale save; duplicate share |
 | 413 | `FILE_TOO_LARGE` | over 5 MB |
+| 413 | `PAYLOAD_TOO_LARGE` | JSON body over ~1.1 MB (added during the build) |
 | 415 | `UNSUPPORTED_FILE_TYPE` | wrong extension or content |
 | 422 | `IMPORT_FAILED` | file can't be converted |
 | 500 | `INTERNAL` | anything unexpected |
