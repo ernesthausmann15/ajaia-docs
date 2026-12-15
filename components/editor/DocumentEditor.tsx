@@ -8,6 +8,7 @@ import { api, ApiError } from "@/lib/api-client";
 import type { Access, DocumentDetail } from "@/lib/types";
 import { useToast } from "@/components/ui/Toast";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
+import { ShareDialog } from "@/components/share/ShareDialog";
 import { btn } from "@/components/ui/styles";
 import { EditorPage, useDocEditor } from "./Editor";
 import { Toolbar } from "./Toolbar";
@@ -75,6 +76,7 @@ function LoadedEditor({ initial, access }: { initial: DocumentDetail; access: Ac
   const isOwner = access === "owner";
   const [title, setTitle] = useState(initial.title);
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [shareOpen, setShareOpen] = useState(false);
 
   // The saver needs the editor's content and the editor needs the saver's
   // onChange, so the saver reads the editor through a ref.
@@ -117,9 +119,15 @@ function LoadedEditor({ initial, access }: { initial: DocumentDetail; access: Ac
           <SaveStatus state={saver.state} onRetry={saver.retry} />
           <div className="ml-auto flex items-center gap-2">
             {isOwner && (
-              <button type="button" className={btn.ghost} onClick={() => setConfirmDelete(true)}>
-                Delete
-              </button>
+              <>
+                <button type="button" className={btn.ghost} onClick={() => setConfirmDelete(true)}>
+                  Delete
+                </button>
+                <button type="button" className={btn.primary} onClick={() => setShareOpen(true)}>
+                  <svg viewBox="0 0 20 20" className="h-4 w-4" aria-hidden="true"><path fill="currentColor" d="M7 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6m0 1.5c-2.7 0-6 1.3-6 3.5V16h12v-2c0-2.2-3.3-3.5-6-3.5M15 7h-1.5v2h-2v1.5h2v2H15v-2h2V9h-2z" /></svg>
+                  Share
+                </button>
+              </>
             )}
           </div>
         </div>
@@ -152,6 +160,15 @@ function LoadedEditor({ initial, access }: { initial: DocumentDetail; access: Ac
         <EditorPage editor={editor} />
       </div>
 
+      {isOwner && (
+        <ShareDialog
+          open={shareOpen}
+          onClose={() => setShareOpen(false)}
+          docId={initial.id}
+          docTitle={title}
+          owner={initial.owner}
+        />
+      )}
       <ConfirmDialog
         open={confirmDelete}
         title="Delete document?"

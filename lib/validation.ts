@@ -4,8 +4,11 @@ import { AppError } from "@/lib/errors";
 
 // All request schemas live here. See docs/vault/04 Engineering/Validation and Error Handling.md
 
+/** Trim and lower-case first, then check the format (zod runs checks in order). */
+const email = z.string().trim().toLowerCase().pipe(z.email("Enter a valid email address"));
+
 export const loginSchema = z.object({
-  email: z.email("Enter a valid email address").trim().toLowerCase(),
+  email,
   password: z.string().min(1, "Enter your password"),
 });
 
@@ -59,9 +62,7 @@ export const patchDocSchema = z
   })
   .refine((v) => v.title !== undefined || v.content !== undefined, "Nothing to update");
 
-export const shareSchema = z.object({
-  email: z.email("Enter a valid email address").trim().toLowerCase(),
-});
+export const shareSchema = z.object({ email });
 
 /**
  * Route ids are UUIDs. Anything else cannot exist, so it is a 404 (not a 400):

@@ -80,3 +80,8 @@ def test_health_needs_no_auth(anon):
     r = anon.get(f"{BASE_URL}/api/health")
     assert r.status_code == 200
     assert r.json() == {"ok": True, "db": "up"}
+
+
+def test_login_email_is_case_insensitive(anon):
+    r = anon.post(f"{BASE_URL}/api/auth/login", json={"email": " Alice@AJAIA.test ", "password": PASSWORD})
+    assert r.status_code == 200
