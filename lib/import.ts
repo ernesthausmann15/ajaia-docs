@@ -2,7 +2,8 @@ import "server-only";
 import mammoth from "mammoth";
 import { marked } from "marked";
 import sanitizeHtml from "sanitize-html";
-import { generateJSON } from "@tiptap/html";
+// Explicit server entry point (uses happy-dom); the bare import can resolve to the browser build.
+import { generateJSON } from "@tiptap/html/server";
 import { editorExtensions, type TipTapDoc } from "@/lib/editor-schema";
 import { AppError } from "@/lib/errors";
 import type { Upload } from "@/lib/uploads";
