@@ -18,6 +18,7 @@ import { Toolbar } from "./Toolbar";
 import { SaveStatus } from "./SaveStatus";
 import { TitleInput } from "./TitleInput";
 import { ImportButton } from "./ImportButton";
+import { DownloadMenu } from "./DownloadMenu";
 import { useDocumentSaver } from "./useDocumentSaver";
 
 type Loaded = { document: DocumentDetail; access: Access };
@@ -139,6 +140,7 @@ function LoadedEditor({ initial, access }: { initial: DocumentDetail; access: Ac
           <TitleInput value={title} editable={isOwner} onRename={rename} />
           <SaveStatus state={saver.state} onRetry={saver.retry} />
           <div className="ml-auto flex items-center gap-2">
+            <DownloadMenu docId={initial.id} flush={saver.flush} />
             <button
               type="button"
               className={btn.ghost}

@@ -73,3 +73,7 @@ export function parseId(value: string, what = "Document"): string {
   if (!r.success) throw new AppError(404, "NOT_FOUND", `${what} not found`);
   return r.data;
 }
+
+export const exportQuerySchema = z.object({
+  format: z.enum(["md"], "Only format=md is supported").default("md"),
+});

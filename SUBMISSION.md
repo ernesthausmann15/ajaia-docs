@@ -25,7 +25,7 @@
 | `docs/AI_WORKFLOW.md` | AI tools, where they helped, what was changed or rejected, how it was verified |
 | `SUBMISSION.md` | This file |
 | `WALKTHROUGH.txt` | Video link |
-| `tests/` | Pytest API suite (56 tests) + fixtures (`sample.md`, `sample.docx`, `sample.txt`, `sample.pdf`, `bad.exe`, `broken.docx`) |
+| `tests/` | Pytest API suite (62 tests) + fixtures (`sample.md`, `sample.docx`, `sample.txt`, `sample.pdf`, `bad.exe`, `broken.docx`) |
 | `screenshots/` | Login, dashboards (Alice and Bob), editor, share dialog, attachments, the 404 a stranger sees |
 | `docs/vault/` | The Obsidian spec the app was built from (scope, ADRs, API contract, build log) |
 | `.github/workflows/ci.yml` | Lint, typecheck, build and the Pytest suite against Postgres on every push |
@@ -41,7 +41,7 @@
 - Upload `.txt` / `.md` / `.docx` → new document; import into an open document at the cursor (undoable); attach and download files; clear errors for wrong type (by extension and content), over 5 MB, empty and broken files
 - Share by email, remove access; **My documents** vs **Shared with me** with badges; "Shared with you by …" banner; strangers get 404; shared users get 403 on owner-only actions
 - Conflict detection: two people saving from stale copies → `409` and a banner with *Reload* / *Keep my version*
-- Empty, loading (skeletons) and error states; mobile layout; 56/56 API tests; lint and typecheck clean
+- Empty, loading (skeletons) and error states; mobile layout; 62/62 API tests; lint and typecheck clean
 
 ### ✅ Live deployment verified
 
@@ -55,7 +55,7 @@ Real-time co-editing, real auth (sign-up/OAuth/reset), viewer/commenter roles, o
 
 ### Stretch: Export to Markdown
 
-Done on branch `stretch/export-markdown` (`GET /api/documents/:id/export?format=md`, a *Download → Markdown* button, and a round-trip test). The project's rule is to add it only after the Definition of Done passes on the live URL, so it merges after deployment is verified.
+Done: **Download → Markdown (.md)** in the editor (`GET /api/documents/:id/export?format=md`). Import `sample.md` → export → headings, lists, bold and italic intact; underline survives too (kept as `<u>`). Covered by `tests/test_export.py`.
 
 ### Next 2–4 hours
 

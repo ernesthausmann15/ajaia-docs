@@ -15,6 +15,7 @@ Back to [[00 Home]] · Feeds [[AI Workflow Note Template]] · Tests: [[Testing S
 | 2026-12-15 | `npm run db:seed` twice | local | ✅ same 3 users, 3 docs, 2 shares (idempotent) |
 | 2026-12-15 | `BASE_URL=https://ajaia-docs-xd7c.onrender.com pytest -v -k sharing` | production | ✅ 8 passed |
 | 2026-12-15 | `BASE_URL=https://ajaia-docs-xd7c.onrender.com pytest` (full suite) | production | ✅ 56 passed (after allowing the Cloudflare edge block on `../../etc/notes.txt`) |
+| 2026-12-15 | `pytest -v` on `stretch/export-markdown` | local | ✅ 62 passed (+6 export tests) |
 
 ## Manual (scripted headless Chromium, local production build)
 | Flow | Checked | Notes |

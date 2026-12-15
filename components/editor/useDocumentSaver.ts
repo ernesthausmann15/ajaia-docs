@@ -122,6 +122,12 @@ export function useDocumentSaver(docId: string, initialUpdatedAt: string, getCon
   /** After a conflict: replace the server copy with this tab's content. */
   const overwrite = useCallback(() => saveContent({ force: true }), [saveContent]);
 
+  /** Save pending edits now (e.g. before exporting). Resolves when the server has them. */
+  const flush = useCallback(async () => {
+    if (timerRef.current) clearTimeout(timerRef.current);
+    await saveContent();
+  }, [saveContent]);
+
   /** "Retry" after the automatic retries ran out. */
   const retry = useCallback(() => saveContent().catch(() => undefined), [saveContent]);
 
@@ -144,5 +150,5 @@ export function useDocumentSaver(docId: string, initialUpdatedAt: string, getCon
     };
   }, [saveContent]);
 
-  return { state, onChange, saveTitle, overwrite, retry };
+  return { state, onChange, saveTitle, overwrite, retry, flush };
 }

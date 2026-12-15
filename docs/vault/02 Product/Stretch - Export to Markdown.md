@@ -1,6 +1,6 @@
 ---
 tags: [feature, stretch]
-status: only-if-time
+status: done (branch stretch/export-markdown, merged after live DoD)
 ---
 # Stretch: Export to Markdown
 

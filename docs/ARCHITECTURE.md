@@ -66,7 +66,7 @@ Real-time co-editing (CRDT/WebSockets), real auth (sign-up, OAuth, password rese
 
 ## Stretch
 
-Export to Markdown is built on the `stretch/export-markdown` branch. The spec allows it only after the Definition of Done is met **on the live URL**, so it stays off `main` until the deployed build is verified, then merges as one commit.
+**Export to Markdown** (the one optional item): `GET /api/documents/:id/export?format=md` → TipTap JSON → HTML (`@tiptap/html`, same extensions) → Markdown (`turndown`, with a rule for tight lists). Markdown has no underline, so `<u>` is kept as inline HTML, which our own `.md` import turns back into underline, so the round trip is lossless. The editor saves pending edits before downloading. It was built on a separate branch and merged only after the required slice passed the Definition of Done, as the spec requires.
 
 ## What I would do next (2–4 hours)
 

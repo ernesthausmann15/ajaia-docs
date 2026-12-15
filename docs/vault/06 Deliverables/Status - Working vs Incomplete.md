@@ -24,7 +24,7 @@ Back to [[00 Home]] · Update this as you build. It goes into [[SUBMISSION Templ
 - Object storage for attachments
 
 ## Stretch
-- [x] [[Stretch - Export to Markdown]] built on branch `stretch/export-markdown`; merge after the live [[Definition of Done]] check
+- [x] [[Stretch - Export to Markdown]]: Download → Markdown (.md); round trip tested (`tests/test_export.py`); browser check confirms pending edits are saved before download
 
 ## Next 2–4 hours
 1. **Viewer role**: the `ShareRole.VIEWER` column already exists; add a read-only editor mode and one `need === "edit"` check in [[Access Control Logic]] (about 1h)

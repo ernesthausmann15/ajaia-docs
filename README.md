@@ -26,6 +26,7 @@ The login page has one-click buttons that fill in each account.
 - **Rich text:** bold, italic, underline, H1–H3, bulleted and numbered lists, undo/redo, keyboard shortcuts and Markdown shortcuts (`# `, `- `, `1. `)
 - **Files:** upload `.txt` / `.md` / `.docx` as a new document; import a file into an open document at the cursor; attach `.txt .md .docx .pdf .png .jpg` files and download them again (5 MB max, type checked by extension and content)
 - **Sharing:** the owner shares by email and can remove access; the dashboard separates **My documents** and **Shared with me**; people without access get a 404
+- **Export (stretch):** **Download → Markdown (.md)** in the editor; pending edits are saved first, so the file matches the screen
 - **Persistence:** PostgreSQL; documents are stored as TipTap JSON, so formatting comes back exactly. Saves are conditional on the version the client last saw, so a stale save gets a `409` and a clear message instead of silently overwriting someone else's work
 
 ## Tech
@@ -64,7 +65,7 @@ The tests are black-box API tests: they call the running app over HTTP, with rea
 # with the app running (npm run dev, or npm run build && npm start) and the DB seeded:
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-pytest -v                                                    # 56 tests
+pytest -v                                                    # 62 tests
 
 BASE_URL=https://ajaia-docs-xd7c.onrender.com pytest -v -k sharing   # smoke test the live app
 ```
@@ -74,6 +75,7 @@ BASE_URL=https://ajaia-docs-xd7c.onrender.com pytest -v -k sharing   # smoke tes
 | `tests/test_auth.py` | login, generic error message, httpOnly cookie, forged cookie → 401, logout, no open redirect via `?next=` |
 | `tests/test_documents.py` | create, get, rename, rich content round trip, validation, stale save → 409, delete |
 | `tests/test_sharing.py` | **the key test**: share → Bob can edit but not rename/delete/share → Carol 404 → revoke → Bob 404; self/duplicate/unknown-email errors |
+| `tests/test_export.py` | stretch: Markdown round trip (import `sample.md` → export → headings and lists intact), underline survives export + re-import, access rules |
 | `tests/test_uploads.py` | `.md`/`.docx`/`.txt` import keep formatting; HTML sanitized; `.exe`, renamed binaries, >5 MB, empty and broken files rejected; attachments round-trip byte for byte and follow document access |
 
 Other checks: `npm run lint` and `npm run typecheck`. GitHub Actions runs all of it on every push ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)).
@@ -96,7 +98,7 @@ Migrations and the (idempotent) seed run on every start, so the demo accounts al
 app/            pages (login, dashboard, editor) and /api route handlers
 components/     editor (TipTap, toolbar, autosave), dashboard, share dialog, attachments panel
 lib/            access.ts (all permission checks), session.ts (auth), validation.ts (zod),
-                errors.ts (one error shape), uploads.ts + import.ts (file checks and conversion),
+                errors.ts (one error shape), uploads.ts + import.ts (file checks and conversion), export.ts (Markdown),
                 editor-schema.ts (shared TipTap extensions), services/ (business logic)
 prisma/         schema, migrations, idempotent seed
 proxy.ts        sends logged-out visitors to /login (Next.js 16's name for middleware.ts)
