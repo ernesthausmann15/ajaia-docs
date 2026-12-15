@@ -2,19 +2,52 @@
 
 **Candidate:** Ernest Hausmann · **Role:** AI-Native Full Stack Developer
 
-## Links
+## 1. Materials (Google Drive folder)
 
-- Live app: https://ajaia-docs-xd7c.onrender.com (the first load may be slow after idle time)
-- Source: https://github.com/ernesthausmann15/ajaia-docs
-- Walkthrough (Loom, unlisted): see `WALKTHROUGH.txt` *(TODO)*
+Everything is in one Google Drive folder: this file, the README, the architecture and AI workflow notes, screenshots, a zip of the source, and the walkthrough link. The same files are in the GitHub repo: https://github.com/ernesthausmann15/ajaia-docs
 
-## Test accounts (password `demo1234`)
+Walkthrough video (Loom, unlisted, under 5 minutes): see `WALKTHROUGH.txt`
 
-- `alice@ajaia.test`: owner of "Welcome to Ajaia Docs" (shared with Bob) and "Alice's Private Notes"
-- `bob@ajaia.test`: sees Alice's doc under "Shared with me"; owns "Bob's Meeting Notes" (shared with Alice)
-- `carol@ajaia.test`: no shares; use her to confirm access is blocked
+## 2. Live deployment
 
-**Quick sharing check:** log in as Alice → open any doc → **Share** → `bob@ajaia.test` → log in as Bob → it's under **Shared with me**. As Carol, the same URL shows "Document not found".
+**https://ajaia-docs-xd7c.onrender.com**
+
+It runs on Render's free tier, which sleeps when idle, so the first load can take up to a minute. Health check: https://ajaia-docs-xd7c.onrender.com/api/health
+
+## 3. Test accounts for the sharing flows (password for all: `demo1234`)
+
+The login page has one-click **Demo accounts** buttons that fill these in.
+
+| User | Email | Seeded state |
+|---|---|---|
+| Alice | `alice@ajaia.test` | Owns "Welcome to Ajaia Docs" (shared with Bob) and "Alice's Private Notes" (not shared) |
+| Bob | `bob@ajaia.test` | Sees Alice's doc under **Shared with me**; owns "Bob's Meeting Notes" (shared with Alice) |
+| Carol | `carol@ajaia.test` | No shares: use her to confirm access is blocked |
+
+**Sharing check (about 2 minutes):**
+1. As **Alice**: **New document** → type something → **Share** → `bob@ajaia.test` → **Share**.
+2. As **Bob** (log out, or use another browser): the doc is under **Shared with me**. Open it and edit it; there's no Rename, Share or Delete for Bob.
+3. As **Carol**: paste the document's URL → "Document not found or you don't have access".
+4. As **Alice**: **Share** → **Remove** next to Bob. Bob reloads → he no longer has access.
+
+## 4. Run locally
+
+Full steps are in [`README.md` → Run locally](README.md#run-locally). In short (needs Node 22, Docker, Python 3.10+):
+
+```bash
+git clone https://github.com/ernesthausmann15/ajaia-docs.git && cd ajaia-docs
+cp .env.example .env
+docker run -d --name ajaia-pg -p 5432:5432 -e POSTGRES_USER=ajaia -e POSTGRES_PASSWORD=ajaia -e POSTGRES_DB=ajaia postgres:16
+npm install
+npx prisma migrate deploy
+npm run db:seed
+npm run dev                        # http://localhost:3000
+
+# tests (second terminal, app running)
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+pytest -v                          # 62 tests
+```
 
 ## What's included
 
@@ -24,7 +57,7 @@
 | `docs/ARCHITECTURE.md` | Architecture, priorities, key decisions and trade-offs |
 | `docs/AI_WORKFLOW.md` | AI tools, where they helped, what was changed or rejected, how it was verified |
 | `SUBMISSION.md` | This file |
-| `WALKTHROUGH.txt` | Video link |
+| `WALKTHROUGH.txt` | Video link (3–5 minutes) |
 | `tests/` | Pytest API suite (62 tests) + fixtures (`sample.md`, `sample.docx`, `sample.txt`, `sample.pdf`, `bad.exe`, `broken.docx`) |
 | `screenshots/` | Login, dashboards (Alice and Bob), editor, share dialog, attachments, the 404 a stranger sees |
 | `docs/vault/` | The Obsidian spec the app was built from (scope, ADRs, API contract, build log) |

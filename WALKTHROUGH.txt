@@ -1,5 +1,6 @@
-Ajaia Docs: walkthrough video
+Ajaia Docs: walkthrough video (under 5 minutes)
 
 Loom (unlisted): TODO: paste the link here after recording
 
-Script: docs/vault/06 Deliverables/Walkthrough Video Script.md (5-7 minutes)
+Live app shown in the video: https://ajaia-docs-xd7c.onrender.com
+Script: docs/vault/06 Deliverables/Walkthrough Video Script.md
