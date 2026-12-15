@@ -46,7 +46,7 @@
 ### ✅ Live deployment verified
 
 - Deployed on Render from `render.yaml`; `/api/health` → `{"ok":true,"db":"up"}`; logged in with the demo accounts.
-- The full API suite passes against production: `BASE_URL=https://ajaia-docs-xd7c.onrender.com pytest` → 56 passed. The session cookie is `Secure; HttpOnly; SameSite=lax` over HTTPS.
+- The full API suite passes against production: `BASE_URL=https://ajaia-docs-xd7c.onrender.com pytest` → 62 passed (including the Markdown export). The session cookie is `Secure; HttpOnly; SameSite=lax` over HTTPS.
 - Render's edge firewall (Cloudflare) also blocks path-traversal file names like `../../etc/notes.txt` before they reach the app; the app cleans them itself too (tested locally).
 
 ### ❌ Not built (on purpose)
