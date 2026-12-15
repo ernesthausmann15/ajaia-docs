@@ -54,10 +54,21 @@ export function withErrors<P = Record<string, never>>(handler: Handler<P>): Hand
   };
 }
 
-/** Parse a JSON body. A missing or broken body is a validation error, not a 500. */
-export async function readJson(req: NextRequest): Promise<unknown> {
+/** Largest JSON body we accept (the editor content limit is ~1 MB, plus room for the envelope). */
+const MAX_JSON_BYTES = 1_100_000;
+
+/**
+ * Parse a JSON body. A broken body is a validation error, not a 500.
+ * With `optional`, an empty body counts as `{}`.
+ */
+export async function readJson(req: NextRequest, { optional = false } = {}): Promise<unknown> {
+  const text = await req.text();
+  if (text.length > MAX_JSON_BYTES) {
+    throw new AppError(413, "PAYLOAD_TOO_LARGE", "Request is too large");
+  }
+  if (optional && text.trim() === "") return {};
   try {
-    return await req.json();
+    return JSON.parse(text);
   } catch {
     throw new AppError(400, "VALIDATION_ERROR", "Request body must be valid JSON");
   }
