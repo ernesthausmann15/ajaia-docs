@@ -63,9 +63,10 @@ export default function Dashboard() {
     if (!toDelete) return;
     try {
       await api(`/api/documents/${toDelete.id}`, { method: "DELETE" });
+      const id = toDelete.id;
+      setLists((cur) => cur && { ...cur, owned: cur.owned.filter((d) => d.id !== id) });
       toast.success(`Deleted "${toDelete.title}"`);
       setToDelete(null);
-      await load();
     } catch (e) {
       toast.error(e instanceof ApiError ? e.message : "Couldn't delete the document");
     }

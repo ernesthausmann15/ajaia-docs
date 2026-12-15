@@ -85,6 +85,14 @@ function LoadedEditor({ initial, access }: { initial: DocumentDetail; access: Ac
   const [attachmentCount, setAttachmentCount] = useState<number | null>(null);
   const me = useCurrentUser();
 
+  // Show the document title in the browser tab.
+  useEffect(() => {
+    document.title = `${title} - Ajaia Docs`;
+    return () => {
+      document.title = "Ajaia Docs";
+    };
+  }, [title]);
+
   useEffect(() => {
     api<{ attachments: AttachmentMeta[] }>(`/api/documents/${initial.id}/attachments`)
       .then((r) => setAttachmentCount(r.attachments.length))

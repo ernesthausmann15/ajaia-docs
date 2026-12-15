@@ -1,0 +1,63 @@
+# Lint, typecheck, build, then run the Pytest API suite against the built app
+# and a real Postgres. Mirrors docs/vault/04 Engineering/Testing Strategy.md
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: ajaia
+          POSTGRES_PASSWORD: ajaia
+          POSTGRES_DB: ajaia
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U ajaia"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://ajaia:ajaia@localhost:5432/ajaia
+      SESSION_SECRET: ci-only-secret-not-used-anywhere-else
+      DEMO_PASSWORD: demo1234
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npx prisma migrate deploy
+      - run: npm run db:seed
+      - run: npm run build
+
+      - name: Start the app
+        run: |
+          npm start > app.log 2>&1 &
+          for i in $(seq 1 60); do
+            curl -sf http://localhost:3000/api/health && exit 0
+            sleep 1
+          done
+          cat app.log
+          exit 1
+
+      - run: pip install -r requirements.txt
+      - run: pytest -v
+
+      - name: App log (on failure)
+        if: failure()
+        run: cat app.log
