@@ -1,5 +1,18 @@
 @import "tailwindcss";
 
+/* Tailwind v4 no longer gives buttons a pointer cursor. Without it, every
+   button looks unclickable. Restore it for everything clickable. */
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="menuitem"],
+  select:not(:disabled),
+  summary,
+  label[for] {
+    cursor: pointer;
+  }
+}
+
 :root {
   --background: #f1f3f4;
   --foreground: #1f2937;

@@ -34,7 +34,9 @@ function ToolButton({
       onMouseDown={(e) => e.preventDefault()}
       onClick={onClick}
       className={`flex h-8 min-w-8 items-center justify-center rounded px-1.5 text-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 disabled:cursor-not-allowed disabled:opacity-40 ${
-        active ? "bg-blue-100 text-blue-800" : "text-gray-700 hover:bg-gray-100"
+        active
+          ? "bg-blue-600 text-white hover:bg-blue-700"
+          : "text-gray-700 hover:bg-gray-200 hover:text-gray-900 active:bg-gray-300"
       }`}
     >
       {children}
@@ -82,7 +84,7 @@ export function Toolbar({ editor, children }: { editor: Editor; children?: React
         value={s.level}
         onChange={(e) => setBlock(e.target.value)}
         title={`Text style (${mod}${alt}1..3 for headings, ${mod}${alt}0 for normal text)`}
-        className="h-8 rounded border border-gray-200 bg-white px-2 text-sm text-gray-700 hover:bg-gray-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+        className="h-8 rounded border border-gray-300 bg-white px-2 text-sm text-gray-700 hover:border-gray-400 hover:bg-gray-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
       >
         <option value={0}>Normal text</option>
         <option value={1}>Heading 1</option>

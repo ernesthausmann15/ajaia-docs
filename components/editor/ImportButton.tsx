@@ -37,7 +37,7 @@ export function ImportButton({ editor, docId }: { editor: Editor; docId: string 
       onFile={onFile}
       disabled={busy}
       title="Import a .txt, .md or .docx file at the cursor (max 5 MB)"
-      className="flex h-8 items-center gap-1.5 rounded px-2 text-sm text-gray-700 hover:bg-gray-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 disabled:opacity-50"
+      className="flex h-8 items-center gap-1.5 rounded px-2 text-sm text-gray-700 hover:bg-gray-200 hover:text-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 disabled:opacity-50"
     >
       <svg viewBox="0 0 20 20" className="h-4 w-4" aria-hidden="true"><path fill="currentColor" d="M11 3v7.2l2.6-2.6L15 9l-5 5-5-5 1.4-1.4L9 10.2V3zM4 15h12v2H4z" /></svg>
       {busy ? "Importing…" : "Import"}

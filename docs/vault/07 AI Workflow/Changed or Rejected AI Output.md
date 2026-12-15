@@ -28,6 +28,7 @@ Reviewers care most about this note: it shows judgment. Write down every time yo
 | 2026-12-15 | Path-traversal file name test expected the app to answer | Changed → also accept the edge firewall's 403 | In production, Cloudflare in front of Render blocks `../../etc/…` first; both outcomes are safe | [[Testing Strategy]] |
 | 2026-12-15 | Bare `@tiptap/html` import | Changed → `@tiptap/html/server` | Under CommonJS it resolved to the browser build and threw in Node (found while building export) | [[Stretch - Export to Markdown]] |
 | 2026-12-15 | turndown default list output (loose lists) | Changed → custom tight-list rule | Clean, hand-written-looking Markdown | [[Stretch - Export to Markdown]] |
+| 2026-12-15 | Toolbar with no pointer cursor and an almost-white hover color (passed every automated check) | Changed after the human's manual test → pointer cursor, visible hover and active states | Tests proved clicks worked, but the UI looked dead to a real user | [[Feature - Rich Text Editing]] |
 | 2026-12-15 | Spec error codes | Added `PAYLOAD_TOO_LARGE` (413) for JSON bodies over ~1.1 MB | A huge JSON body shouldn't be parsed at all; `FILE_TOO_LARGE` is for files | [[Validation and Error Handling]] |
 
 The planning-time *Example* rows were removed: those mistakes didn't happen during the build. Only real events are logged above.
