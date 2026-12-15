@@ -10,7 +10,7 @@
     "build": "prisma generate && next build",
     "start": "next start -p ${PORT:-3000}",
     "db:migrate": "prisma migrate deploy",
-    "db:seed": "tsx prisma/seed.ts",
+    "db:seed": "tsx --env-file-if-exists=.env prisma/seed.ts",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit"
   },
