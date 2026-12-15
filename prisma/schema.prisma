@@ -1,0 +1,69 @@
+// Data model for Ajaia Docs. See docs/vault/03 Architecture/Data Model.md
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String          @id @default(uuid())
+  email        String          @unique
+  name         String
+  passwordHash String
+  createdAt    DateTime        @default(now())
+  documents    Document[]      @relation("OwnedDocuments")
+  shares       DocumentShare[]
+  attachments  Attachment[]
+}
+
+model Document {
+  id          String          @id @default(uuid())
+  title       String          @default("Untitled document") @db.VarChar(200)
+  content     Json // TipTap JSON, see ADR-003
+  ownerId     String
+  owner       User            @relation("OwnedDocuments", fields: [ownerId], references: [id], onDelete: Cascade)
+  shares      DocumentShare[]
+  attachments Attachment[]
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+
+  @@index([ownerId])
+}
+
+// Only EDITOR is used today. VIEWER is ready for a read-only role later.
+enum ShareRole {
+  EDITOR
+  VIEWER
+}
+
+model DocumentShare {
+  id         String    @id @default(uuid())
+  documentId String
+  userId     String
+  role       ShareRole @default(EDITOR)
+  createdAt  DateTime  @default(now())
+  document   Document  @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([documentId, userId])
+  @@index([userId])
+}
+
+model Attachment {
+  id           String   @id @default(uuid())
+  documentId   String
+  uploadedById String
+  filename     String
+  mimeType     String
+  sizeBytes    Int
+  data         Bytes // file bytes, see ADR-007
+  createdAt    DateTime @default(now())
+  document     Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  uploadedBy   User     @relation(fields: [uploadedById], references: [id])
+
+  @@index([documentId])
+}

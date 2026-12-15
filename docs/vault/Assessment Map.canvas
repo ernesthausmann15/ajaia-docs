@@ -1,0 +1,535 @@
+{
+ "nodes": [
+  {
+   "id": "home",
+   "type": "file",
+   "file": "00 Home.md",
+   "x": 1000,
+   "y": -260,
+   "width": 400,
+   "height": 80,
+   "color": "6"
+  },
+  {
+   "id": "g0",
+   "type": "group",
+   "label": "Brief",
+   "x": -20,
+   "y": -60,
+   "width": 360,
+   "height": 380,
+   "color": "1"
+  },
+  {
+   "id": "n0_0",
+   "type": "file",
+   "file": "CLAUDE.md",
+   "x": 0,
+   "y": 0,
+   "width": 320,
+   "height": 60
+  },
+  {
+   "id": "n0_1",
+   "type": "file",
+   "file": "01 Brief/Assignment Brief.md",
+   "x": 0,
+   "y": 80,
+   "width": 320,
+   "height": 60
+  },
+  {
+   "id": "n0_2",
+   "type": "file",
+   "file": "01 Brief/Evaluation Criteria.md",
+   "x": 0,
+   "y": 160,
+   "width": 320,
+   "height": 60
+  },
+  {
+   "id": "n0_3",
+   "type": "file",
+   "file": "01 Brief/Scope and Non-Goals.md",
+   "x": 0,
+   "y": 240,
+   "width": 320,
+   "height": 60
+  },
+  {
+   "id": "g1",
+   "type": "group",
+   "label": "Product",
+   "x": 380,
+   "y": -60,
+   "width": 360,
+   "height": 700,
+   "color": "2"
+  },
+  {
+   "id": "n1_0",
+   "type": "file",
+   "file": "02 Product/Feature - Document CRUD.md",
+   "x": 400,
+   "y": 0,
+   "width": 320,
+   "height": 60
+  },
+  {
+   "id": "n1_1",
+   "type": "file",
+   "file": "02 Product/Feature - Rich Text Editing.md",
+   "x": 400,
+   "y": 80,
+   "width": 320,
+   "height": 60
+  },
+  {
+   "id": "n1_2",
+   "type": "file",
+   "file": "02 Product/Feature - File Upload and Import.md",
+   "x": 400,
+   "y": 160,
+   "width": 320,
+   "height": 60
+  },
+  {
+   "id": "n1_3",
+   "type": "file",
+   "file": "02 Product/Feature - Sharing.md",
+   "x": 400,
+   "y": 240,
+   "width": 320,
+   "height": 60
+  },
+  {
+   "id": "n1_4",
+   "type": "file",
+   "file": "02 Product/Feature - Mock Auth.md",
+   "x": 400,
+   "y": 320,
+   "width": 320,
+   "height": 60
+  },
+  {
+   "id": "n1_5",
+   "type": "file",
+   "file": "02 Product/Feature - Persistence.md",
+   "x": 400,
+   "y": 400,
+   "width": 320,
+   "height": 60
+  },
+  {
+   "id": "n1_6",
+   "type": "file",
+   "file": "02 Product/Stretch - Export to Markdown.md",
+   "x": 400,
+   "y": 480,
+   "width": 320,
+   "height": 60
+  },
+  {
+   "id": "n1_7",
+   "type": "file",
+   "file": "02 Product/User Flows.md",
+   "x": 400,
+   "y": 560,
+   "width": 320,
+   "height": 60
+  },
+  {
+   "id": "g2",
+   "type": "group",
+   "label": "Architecture",
+   "x": 780,
+   "y": -60,
+   "width": 360,
+   "height": 540,
+   "color": "3"
+  },
+  {
+   "id": "n2_0",
+   "type": "file",
+   "file": "03 Architecture/Architecture Overview.md",
+   "x": 800,
+   "y": 0,
+   "width": 320,
+   "height": 60
+  },
+  {
+   "id": "n2_1",
+   "type": "file",
+   "file": "03 Architecture/Tech Stack.md",
+   "x": 800,
+   "y": 80,
+   "width": 320,
+   "height": 60
+  },
+  {
+   "id": "n2_2",
+   "type": "file",
+   "file": "03 Architecture/Data Model.md",
+   "x": 800,
+   "y": 160,
+   "width": 320,
+   "height": 60
+  },
+  {
+   "id": "n2_3",
+   "type": "file",
+   "file": "03 Architecture/API Contract.md",
+   "x": 800,
+   "y": 240,
+   "width": 320,
+   "height": 60
+  },
+  {
+   "id": "n2_4",
+   "type": "file",
+   "file": "03 Architecture/Access Control Logic.md",
+   "x": 800,
+   "y": 320,
+   "width": 320,
+   "height": 60
+  },
+  {
+   "id": "n2_5",
+   "type": "file",
+   "file": "03 Architecture/Repo Folder Structure.md",
+   "x": 800,
+   "y": 400,
+   "width": 320,
+   "height": 60
+  },
+  {
+   "id": "g3",
+   "type": "group",
+   "label": "Decisions",
+   "x": 1180,
+   "y": -60,
+   "width": 360,
+   "height": 620,
+   "color": "4"
+  },
+  {
+   "id": "n3_0",
+   "type": "file",
+   "file": "03 Architecture/Decisions/ADR-001 Next.js Full Stack.md",
+   "x": 1200,
+   "y": 0,
+   "width": 320,
+   "height": 60
+  },
+  {
+   "id": "n3_1",
+   "type": "file",
+   "file": "03 Architecture/Decisions/ADR-002 Postgres with Prisma.md",
+   "x": 1200,
+   "y": 80,
+   "width": 320,
+   "height": 60
+  },
+  {
+   "id": "n3_2",
+   "type": "file",
+   "file": "03 Architecture/Decisions/ADR-003 TipTap JSON as Document Format.md",
+   "x": 1200,
+   "y": 160,
+   "width": 320,
+   "height": 60
+  },
+  {
+   "id": "n3_3",
+   "type": "file",
+   "file": "03 Architecture/Decisions/ADR-004 Mock Auth with Signed Cookie.md",
+   "x": 1200,
+   "y": 240,
+   "width": 320,
+   "height": 60
+  },
+  {
+   "id": "n3_4",
+   "type": "file",
+   "file": "03 Architecture/Decisions/ADR-005 Pytest Black-Box API Tests.md",
+   "x": 1200,
+   "y": 320,
+   "width": 320,
+   "height": 60
+  },
+  {
+   "id": "n3_5",
+   "type": "file",
+   "file": "03 Architecture/Decisions/ADR-006 Render Deployment from GitHub.md",
+   "x": 1200,
+   "y": 400,
+   "width": 320,
+   "height": 60
+  },
+  {
+   "id": "n3_6",
+   "type": "file",
+   "file": "03 Architecture/Decisions/ADR-007 Attachments Stored in Postgres.md",
+   "x": 1200,
+   "y": 480,
+   "width": 320,
+   "height": 60
+  },
+  {
+   "id": "g4",
+   "type": "group",
+   "label": "Engineering + Plan",
+   "x": 1580,
+   "y": -60,
+   "width": 360,
+   "height": 700,
+   "color": "5"
+  },
+  {
+   "id": "n4_0",
+   "type": "file",
+   "file": "04 Engineering/Validation and Error Handling.md",
+   "x": 1600,
+   "y": 0,
+   "width": 320,
+   "height": 60
+  },
+  {
+   "id": "n4_1",
+   "type": "file",
+   "file": "04 Engineering/Testing Strategy.md",
+   "x": 1600,
+   "y": 80,
+   "width": 320,
+   "height": 60
+  },
+  {
+   "id": "n4_2",
+   "type": "file",
+   "file": "04 Engineering/Local Setup and Run.md",
+   "x": 1600,
+   "y": 160,
+   "width": 320,
+   "height": 60
+  },
+  {
+   "id": "n4_3",
+   "type": "file",
+   "file": "04 Engineering/Deployment - Render.md",
+   "x": 1600,
+   "y": 240,
+   "width": 320,
+   "height": 60
+  },
+  {
+   "id": "n4_4",
+   "type": "file",
+   "file": "04 Engineering/Seed Users.md",
+   "x": 1600,
+   "y": 320,
+   "width": 320,
+   "height": 60
+  },
+  {
+   "id": "n4_5",
+   "type": "file",
+   "file": "05 Build Plan/Build Phases.md",
+   "x": 1600,
+   "y": 400,
+   "width": 320,
+   "height": 60
+  },
+  {
+   "id": "n4_6",
+   "type": "file",
+   "file": "05 Build Plan/Claude Code Instructions.md",
+   "x": 1600,
+   "y": 480,
+   "width": 320,
+   "height": 60
+  },
+  {
+   "id": "n4_7",
+   "type": "file",
+   "file": "05 Build Plan/Definition of Done.md",
+   "x": 1600,
+   "y": 560,
+   "width": 320,
+   "height": 60
+  },
+  {
+   "id": "g5",
+   "type": "group",
+   "label": "Deliverables + AI",
+   "x": 1980,
+   "y": -60,
+   "width": 360,
+   "height": 860,
+   "color": "6"
+  },
+  {
+   "id": "n5_0",
+   "type": "file",
+   "file": "06 Deliverables/Submission Checklist.md",
+   "x": 2000,
+   "y": 0,
+   "width": 320,
+   "height": 60
+  },
+  {
+   "id": "n5_1",
+   "type": "file",
+   "file": "06 Deliverables/README Template.md",
+   "x": 2000,
+   "y": 80,
+   "width": 320,
+   "height": 60
+  },
+  {
+   "id": "n5_2",
+   "type": "file",
+   "file": "06 Deliverables/Architecture Note Template.md",
+   "x": 2000,
+   "y": 160,
+   "width": 320,
+   "height": 60
+  },
+  {
+   "id": "n5_3",
+   "type": "file",
+   "file": "06 Deliverables/AI Workflow Note Template.md",
+   "x": 2000,
+   "y": 240,
+   "width": 320,
+   "height": 60
+  },
+  {
+   "id": "n5_4",
+   "type": "file",
+   "file": "06 Deliverables/SUBMISSION Template.md",
+   "x": 2000,
+   "y": 320,
+   "width": 320,
+   "height": 60
+  },
+  {
+   "id": "n5_5",
+   "type": "file",
+   "file": "06 Deliverables/Walkthrough Video Script.md",
+   "x": 2000,
+   "y": 400,
+   "width": 320,
+   "height": 60
+  },
+  {
+   "id": "n5_6",
+   "type": "file",
+   "file": "06 Deliverables/Status - Working vs Incomplete.md",
+   "x": 2000,
+   "y": 480,
+   "width": 320,
+   "height": 60
+  },
+  {
+   "id": "n5_7",
+   "type": "file",
+   "file": "07 AI Workflow/AI Tools Log.md",
+   "x": 2000,
+   "y": 560,
+   "width": 320,
+   "height": 60
+  },
+  {
+   "id": "n5_8",
+   "type": "file",
+   "file": "07 AI Workflow/Changed or Rejected AI Output.md",
+   "x": 2000,
+   "y": 640,
+   "width": 320,
+   "height": 60
+  },
+  {
+   "id": "n5_9",
+   "type": "file",
+   "file": "07 AI Workflow/Verification Log.md",
+   "x": 2000,
+   "y": 720,
+   "width": 320,
+   "height": 60
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "fromNode": "home",
+   "fromSide": "bottom",
+   "toNode": "g0",
+   "toSide": "top"
+  },
+  {
+   "id": "e1",
+   "fromNode": "home",
+   "fromSide": "bottom",
+   "toNode": "g1",
+   "toSide": "top"
+  },
+  {
+   "id": "e2",
+   "fromNode": "home",
+   "fromSide": "bottom",
+   "toNode": "g2",
+   "toSide": "top"
+  },
+  {
+   "id": "e3",
+   "fromNode": "home",
+   "fromSide": "bottom",
+   "toNode": "g3",
+   "toSide": "top"
+  },
+  {
+   "id": "e4",
+   "fromNode": "home",
+   "fromSide": "bottom",
+   "toNode": "g4",
+   "toSide": "top"
+  },
+  {
+   "id": "e5",
+   "fromNode": "home",
+   "fromSide": "bottom",
+   "toNode": "g5",
+   "toSide": "top"
+  },
+  {
+   "id": "x6",
+   "fromNode": "n1_3",
+   "toNode": "n2_4",
+   "label": "enforced by"
+  },
+  {
+   "id": "x7",
+   "fromNode": "n2_4",
+   "toNode": "n4_1",
+   "label": "tested in"
+  },
+  {
+   "id": "x8",
+   "fromNode": "n1_1",
+   "toNode": "n3_2",
+   "label": "decided in"
+  },
+  {
+   "id": "x9",
+   "fromNode": "n4_3",
+   "toNode": "n3_5",
+   "label": "decided in"
+  },
+  {
+   "id": "x10",
+   "fromNode": "n4_6",
+   "toNode": "n5_7",
+   "label": "logs to"
+  }
+ ]
+}
